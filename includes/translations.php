@@ -23,7 +23,6 @@ function getTranslations()
             'seller' => 'Seller',
             'admin' => 'Admin',
             'no_notifications' => 'No notifications yet',
-            'free' => 'Free',
 
             // AUTH.JS
             'logging_in' => 'Logging in...',
@@ -142,6 +141,17 @@ function getTranslations()
             'trades_completed' => 'Trades Completed',
             'secure_payments' => 'Secure payments with',
             'south_african_marketplace' => 'South African Marketplace',
+            'join_traders_switched' => 'already trading on ConsuTrade. Join them today.',
+            'traders_already_selling' => 'traders already selling',
+            'hero_headline' => 'Stop spamming WhatsApp groups. Start selling for real.',
+            'hero_subtitle_real' => 'No delivery fees. No bank account needed. No "payment proof" screenshots. Just list your products, meet buyers in your area, and collect cash when they collect their goods.',
+            'list_products_free' => 'List your products — it\'s free',
+            'browse_nearby' => 'Browse what\'s nearby',
+            'no_bank_account_needed' => 'No bank account needed',
+            'collect_in_person' => 'Collect in person',
+            'payfast_secure' => 'PayFast secure payments',
+            'nearby_listings' => 'Nearby listings',
+            'collect_today' => 'Collect today',
 
             // Categories
             'browse' => 'Browse',
@@ -174,7 +184,6 @@ function getTranslations()
             'rating' => 'Rating',
             'trades' => 'Trades',
             'verified' => 'Verified',
-            'unverified' => 'Unverified',
 
             // Difference
             'why_consutrade' => 'Why ConsuTrade',
@@ -229,8 +238,6 @@ function getTranslations()
             'low_stock' => 'Only {count} left in stock!',
             'description' => 'Description',
             'condition' => 'Condition',
-            'seller' => 'Seller',
-            'verified_seller' => 'Verified Seller',
             'not_verified' => 'Not Verified',
             'seller_reviews' => 'Seller Reviews',
             'view_seller_profile' => 'View Seller Profile',
@@ -388,7 +395,6 @@ function getTranslations()
             'requirement_products' => 'Products to sell',
             'requirements_note' => 'You can start listing products while verification is pending. Verification helps build trust with buyers.',
             'customers_are_waiting' => 'Your customers are waiting',
-            'join_traders_switched' => 'Join South African traders who\'ve already made the switch from WhatsApp to ConsuTrade.',
         ],
 
         // 2. Afrikaans

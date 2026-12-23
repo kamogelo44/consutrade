@@ -82,6 +82,32 @@ $_SESSION['checkout_data'] = [
     'cart_items' => $cartItems,
 ];
 
+// ============================================================
+// MOCK PAYMENT MODE
+// Simulate a successful PayFast ITN server-side, then jump straight
+// to the return handler. No outbound HTTP call is made.
+// ============================================================
+if (PAYMENT_MODE === 'mock') {
+    $payfastService->handleItn([
+        'm_payment_id'   => $paymentId,
+        'pf_payment_id'  => 'MOCK_' . $paymentId,
+        'payment_status' => 'COMPLETE',
+        'signature'      => 'mock',
+    ]);
+
+    $redirectUrl = $baseUrl . 'get-payment-status.php'
+        . '?payment_status=COMPLETE'
+        . '&m_payment_id=' . urlencode($paymentId)
+        . '&order_id=' . (int)$checkoutResult['primary_order_id'];
+
+    if ($isAjax) {
+        echo json_encode(['success' => true, 'redirect' => $redirectUrl]);
+        exit;
+    }
+    header('Location: ' . $redirectUrl);
+    exit;
+}
+
 if ($isAjax) {
     echo json_encode(['success' => true]);
     exit;

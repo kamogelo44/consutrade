@@ -1503,15 +1503,6 @@
   );
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  pointer-events: none;
-}
-
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1586,8 +1577,6 @@
 
 .hero-btn-primary:hover {
   background: var(--primary-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(230, 92, 0, 0.3);
 }
 
 .hero-btn-secondary {
@@ -1608,9 +1597,9 @@
   gap: var(--spacing-xl);
   margin: var(--spacing-xl) 0 var(--spacing-lg);
   padding: var(--spacing-md) var(--spacing-lg);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: none;
 }
 
 .hero-stats .stat-item {
@@ -1633,6 +1622,25 @@
   width: 1px;
   height: 30px;
   background: rgba(255, 255, 255, 0.08);
+}
+
+/* Hero Trust Badges */
+.hero-trust-badges {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-trust-badges span {
+  font-size: var(--font-xs);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.hero-trust-badges .badge-divider {
+  color: rgba(255, 255, 255, 0.15);
+  font-size: var(--font-xs);
 }
 
 .hero-payment {
@@ -1755,19 +1763,6 @@
 /* Hero Tag */
 .hero-tag {
   margin-bottom: var(--spacing-md);
-}
-
-.hero-tag span {
-  display: inline-block;
-  padding: 4px 16px;
-  background: rgba(255, 182, 18, 0.1);
-  border: 1px solid rgba(255, 182, 18, 0.2);
-  border-radius: var(--radius-round);
-  font-size: var(--font-xs);
-  font-weight: var(--font-medium);
-  color: var(--sa-yellow);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 /* ========== CATEGORY SECTION ========== */
@@ -2332,37 +2327,6 @@
   padding: 80px var(--spacing-xl);
   text-align: center;
   position: relative;
-}
-
-/* South African Flag Stripes on CTA */
-.cta-section::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(
-    to right,
-    var(--sa-black) 0%,
-    var(--sa-black) 10%,
-    var(--sa-yellow) 10%,
-    var(--sa-yellow) 20%,
-    var(--sa-green) 20%,
-    var(--sa-green) 30%,
-    var(--sa-white) 30%,
-    var(--sa-white) 50%,
-    var(--sa-red) 50%,
-    var(--sa-red) 60%,
-    var(--sa-white) 60%,
-    var(--sa-white) 70%,
-    var(--sa-blue) 70%,
-    var(--sa-blue) 80%,
-    var(--sa-yellow) 80%,
-    var(--sa-yellow) 90%,
-    var(--sa-black) 90%,
-    var(--sa-black) 100%
-  );
 }
 
 .cta-container {

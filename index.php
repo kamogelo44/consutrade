@@ -11,6 +11,9 @@ include __DIR__ . '/includes/functions.php';
 $activeSellers = $userRepo->countByRole('seller');
 $totalListings = $productRepo->countAll();
 
+// Get featured review (or null if none exists)
+$featuredReview = $reviewRepo->getFeaturedReview();
+
 $load_products_js = true;
 $page_js = 'index.js';
 ?>
@@ -45,16 +48,13 @@ $page_js = 'index.js';
         <section class="hero">
             <div class="hero-grid">
                 <div class="hero-content">
-                    <div class="hero-tag">
-                        <span><?php t('local_trade_tagline'); ?></span>
-                    </div>
-                    <h1><?php t('your_community_marketplace'); ?></h1>
-                    <p class="hero-subtitle"><?php t('hero_subtitle_text'); ?></p>
+                    <h1><?php t('hero_headline'); ?></h1>
+                    <p class="hero-subtitle"><?php t('hero_subtitle_real'); ?></p>
                     <div class="hero-actions">
-                        <a href="product-listings.php" class="hero-btn hero-btn-primary"><?php t('browse_local_goods'); ?></a>
-                        <button class="hero-btn hero-btn-secondary" id="primary-btn"><?php t('start_selling'); ?></button>
+                        <a href="sell.php" class="hero-btn hero-btn-primary"><?php t('list_products_free'); ?></a>
+                        <a href="product-listings.php" class="hero-btn hero-btn-secondary"><?php t('browse_nearby'); ?></a>
                     </div>
-                    <!-- Hero Stats — Skeleton (dynamic data from DB) -->
+                    <!-- Hero Stats -->
                     <div class="hero-stats" id="hero-stats-container">
                         <div class="stat-item">
                             <span class="stat-number skeleton skeleton-stat-number"></span>
@@ -71,16 +71,19 @@ $page_js = 'index.js';
                             <span class="stat-label skeleton skeleton-stat-label"></span>
                         </div>
                     </div>
-                    <div class="hero-payment">
-                        <span><?php t('secure_payments'); ?></span>
-                        <img src="<?php echo $baseUrl; ?>images/icons/Payfast logo.svg" alt="PayFast" width="60" height="18" loading="lazy">
+                    <div class="hero-trust-badges">
+                        <span><?php t('no_bank_account_needed'); ?></span>
+                        <span class="badge-divider">|</span>
+                        <span><?php t('collect_in_person'); ?></span>
+                        <span class="badge-divider">|</span>
+                        <span><?php t('payfast_secure'); ?></span>
                     </div>
                 </div>
                 <div class="hero-visual">
                     <div class="hero-card" id="hero-products">
                         <div class="hero-card-header">
-                            <span><?php t('latest_listings'); ?></span>
-                            <span><?php t('new'); ?></span>
+                            <span><?php t('nearby_listings'); ?></span>
+                            <span><?php t('collect_today'); ?></span>
                         </div>
                         <div class="hero-card-body">
                             <!-- Skeleton for hero products -->
@@ -89,6 +92,7 @@ $page_js = 'index.js';
                                 <div style="flex:1;">
                                     <div class="skeleton skeleton-text" style="width:70%;"></div>
                                     <div class="skeleton skeleton-text" style="width:40%;margin-top:4px;"></div>
+                                    <div class="skeleton skeleton-text" style="width:30%;margin-top:4px;"></div>
                                 </div>
                             </div>
                         </div>
@@ -103,7 +107,6 @@ $page_js = 'index.js';
         <section class="category-section">
             <div class="category-container">
                 <div class="category-header">
-                    <span class="section-tag"><?php t('browse'); ?></span>
                     <h2><?php t('shop_by_category_text'); ?></h2>
                     <p><?php t('find_what_you_need_text'); ?></p>
                 </div>
@@ -175,7 +178,6 @@ $page_js = 'index.js';
         ============================================================ -->
         <section class="sellers-section">
             <div class="sellers-header">
-                <span class="section-tag"><?php t('community'); ?></span>
                 <h2><?php t('top_verified_sellers'); ?></h2>
             </div>
             <div class="sellers-grid" id="sellers-grid">
@@ -257,8 +259,18 @@ $page_js = 'index.js';
                 </div>
                 <div class="difference-testimonial">
                     <blockquote>
-                        <p><?php t('testimonial_text'); ?></p>
-                        <cite><?php t('testimonial_author_text'); ?></cite>
+                        <?php if ($featuredReview): ?>
+                            <p>"<?php echo htmlspecialchars($featuredReview['comment']); ?>"</p>
+                            <cite>
+                                <?php echo htmlspecialchars($featuredReview['full_name']); ?>
+                                <?php if (!empty($featuredReview['location'])): ?>
+                                    — <?php echo htmlspecialchars($featuredReview['location']); ?>
+                                <?php endif; ?>
+                            </cite>
+                        <?php else: ?>
+                            <p><?php t('testimonial_text'); ?></p>
+                            <cite><?php t('testimonial_author_text'); ?></cite>
+                        <?php endif; ?>
                     </blockquote>
                 </div>
             </div>
@@ -270,7 +282,7 @@ $page_js = 'index.js';
         <section class="cta-section">
             <div class="cta-container">
                 <h2><?php t('ready_to_start_text'); ?></h2>
-                <p><?php t('join_thousands_text'); ?></p>
+                <p><?php echo number_format($activeSellers); ?> <?php t('active_traders'); ?> — <?php t('join_traders_switched'); ?></p>
                 <div class="cta-buttons">
                     <?php if ($isLoggedIn): ?>
                         <a href="product-listings.php" class="cta-btn cta-btn-primary"><?php t('browse_local_goods'); ?></a>

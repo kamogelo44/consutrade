@@ -7,7 +7,7 @@
  * It should be included at the top of every page.
  *
  * @author Kamogelo Phale
- * @version 2.4.0
+ * @version 2.5.0
  */
 
 // Session settings
@@ -67,6 +67,7 @@ require_once __DIR__ . '/php/classes/domain/Report.php';
 // ============================================================
 require_once __DIR__ . '/php/classes/services/ProductImageService.php';
 require_once __DIR__ . '/php/classes/services/PayFastService.php';
+require_once __DIR__ . '/php/classes/services/MockPayFastService.php';
 require_once __DIR__ . '/php/classes/services/PaymentStatusService.php';
 require_once __DIR__ . '/php/classes/services/CartService.php';
 require_once __DIR__ . '/php/classes/services/OrderService.php';
@@ -126,12 +127,10 @@ $adminService = new AdminService(
     $userService
 );
 
-$payfastService = new PayFastService(
-    $conn,
-    $orderRepo,
-    $cartRepo,
-    $transactionRepo
-);
+// Payment service — swap implementation based on PAYMENT_MODE
+$payfastService = (PAYMENT_MODE === 'mock')
+    ? new MockPayFastService($conn, $orderRepo, $cartRepo, $transactionRepo)
+    : new PayFastService($conn, $orderRepo, $cartRepo, $transactionRepo);
 
 $paymentStatusService = new PaymentStatusService(
     $orderRepo,
@@ -188,7 +187,6 @@ require_once __DIR__ . '/includes/translations.php';
 if (isset($_GET['lang'])) {
     $lang = $_GET['lang'];
     if (setLanguage($lang)) {
-        // Redirect to remove the lang parameter from URL
         $redirectUrl = strtok($_SERVER['REQUEST_URI'], '?');
         header('Location: ' . $redirectUrl);
         exit;
@@ -199,15 +197,10 @@ if (isset($_GET['lang'])) {
 // AUTO-TRANSLATE ALL OUTPUT
 // ============================================================
 
-/**
- * Auto-translate the entire page output
- * Replaces English text with the selected language
- */
 function autoTranslatePage($content)
 {
     $lang = getCurrentLanguage();
 
-    // Skip if English (no translation needed)
     if ($lang === 'en') {
         return $content;
     }
@@ -215,7 +208,6 @@ function autoTranslatePage($content)
     $translations = getTranslations()[$lang] ?? [];
     $english = getTranslations()['en'] ?? [];
 
-    // Build translation map
     $map = [];
     foreach ($english as $key => $value) {
         if (isset($translations[$key]) && $translations[$key] !== $value) {
@@ -223,7 +215,6 @@ function autoTranslatePage($content)
         }
     }
 
-    // Sort by length (longest first) to avoid partial matches
     uksort($map, function ($a, $b) {
         return strlen($b) - strlen($a);
     });
@@ -231,21 +222,15 @@ function autoTranslatePage($content)
     $search = array_keys($map);
     $replace = array_values($map);
 
-    // Split content by script and style tags to protect them
     $pattern = '/(<script\b[^>]*>.*?<\/script>)|(<style\b[^>]*>.*?<\/style>)|(<[^>]*>)/is';
 
     return preg_replace_callback($pattern, function ($matches) use ($search, $replace) {
-        // If it's a script or style tag, return it unchanged
         if (!empty($matches[1]) || !empty($matches[2])) {
             return $matches[0];
         }
-
-        // If it's an HTML tag, return it unchanged
         if (!empty($matches[3])) {
             return $matches[0];
         }
-
-        // Otherwise, translate text content
         $text = $matches[0];
         if (trim($text) === '' || is_numeric(trim($text))) {
             return $text;
@@ -254,23 +239,21 @@ function autoTranslatePage($content)
     }, $content);
 }
 
-// Start output buffering
 ob_start();
 
-// Auto-translate when page finishes
 register_shutdown_function(function () {
     $content = ob_get_clean();
     echo autoTranslatePage($content);
 });
 
 // ============================================================
-// DAILY MAINTENANCE
+// DAILY MAINTENANCE — temporarily disabled, schema needs migration
 // ============================================================
-$cleanupKey = 'last_cleanup_' . date('Y-m-d');
-if (!isset($_SESSION[$cleanupKey])) {
-    require_once __DIR__ . '/php/cron/cleanup-orders.php';
-    $_SESSION[$cleanupKey] = true;
-}
+// $cleanupKey = 'last_cleanup_' . date('Y-m-d');
+// if (!isset($_SESSION[$cleanupKey])) {
+//     require_once __DIR__ . '/php/cron/cleanup-orders.php';
+//     $_SESSION[$cleanupKey] = true;
+// }
 
 // ============================================================
 // GLOBAL VARIABLES
@@ -299,10 +282,6 @@ $GLOBALS['currentUserRole'] = $currentUserRole;
 $GLOBALS['isLoggedIn'] = $isLoggedIn;
 $GLOBALS['baseUrl'] = $baseUrl;
 
-/**
- * Apply rate limiting to endpoint.
- * Exits with 429 if limit exceeded.
- */
 function rateLimit(string $endpoint, int $maxRequests, int $windowSeconds): void
 {
     global $rateLimiter;
@@ -319,7 +298,6 @@ function rateLimit(string $endpoint, int $maxRequests, int $windowSeconds): void
     header('X-RateLimit-Reset: ' . (time() + $result['retry_after']));
 }
 
-// Cache control headers for logged-in users
 if ($isLoggedIn) {
     header('Cache-Control: no-cache, no-store, must-revalidate');
     header('Pragma: no-cache');

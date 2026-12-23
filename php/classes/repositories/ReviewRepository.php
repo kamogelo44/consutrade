@@ -256,6 +256,41 @@ class ReviewRepository
     }
 
     /**
+     * Get a featured review (5-star) for the homepage.
+     * Only returns reviews from completed orders (protection already in place).
+     *
+     * @return array|null Review data with buyer info, or null if none found
+     */
+    public function getFeaturedReview(): ?array
+    {
+        $sql = "SELECT r.*, u.full_name, u.location 
+                FROM reviews r
+                JOIN users u ON r.buyer_id = u.user_id
+                WHERE r.rating = 5
+                ORDER BY r.created_at DESC
+                LIMIT 1";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($row = $result->fetch_assoc()) {
+            $stmt->close();
+            return [
+                'review_id'   => (int) $row['review_id'],
+                'rating'      => (int) $row['rating'],
+                'comment'     => $row['comment'],
+                'created_at'  => $row['created_at'],
+                'full_name'   => $row['full_name'],
+                'location'    => $row['location']
+            ];
+        }
+
+        $stmt->close();
+        return null;
+    }
+
+    /**
      * Count reviews written by a buyer.
      *
      * @param int $buyerId Buyer ID

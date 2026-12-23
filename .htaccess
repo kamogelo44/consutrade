@@ -1,27 +1,35 @@
 # ConsuTrade Main .htaccess
+
 # Author: Kamogelo Phale
 
 RewriteEngine On
 
-# Redirect to HTTPS (if not already)
+# Redirect to HTTPS only on real hosts (skip localhost/127.0.0.1 for local XAMPP)
+
+RewriteCond %{HTTP_HOST} !^localhost(:\d+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:\d+)?$ [NC]
 RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+RewriteRule ^(.\*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 # Block access to sensitive files
+
 <Files ".env*">
-    Require all denied
+Require all denied
 </Files>
 <Files "*.log">
-    Require all denied
+Require all denied
 </Files>
 
 # Block directory listing
+
 Options -Indexes
 
 # Protect config and data files
+
 <FilesMatch "\.(json|yml|yaml|ini|xml)$">
-    Require all denied
+Require all denied
 </FilesMatch>
 
 # Prevent access to .git
+
 RedirectMatch 404 /\.git

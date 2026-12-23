@@ -276,6 +276,12 @@ class Auth
 
     private function sendEmail(string $to, string $subject, string $body): bool
     {
+        // Mock mode: log instead of hitting SMTP (works on free hosts that block port 587)
+        if (defined('MAIL_MODE') && MAIL_MODE === 'mock') {
+            error_log("[MAIL-MOCK] To: {$to} | Subject: {$subject} | Body: {$body}");
+            return true;
+        }
+
         try {
             $mail = new PHPMailer(true);
             $mail->isSMTP();

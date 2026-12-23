@@ -23,6 +23,12 @@ $env = [
     'PAYFAST_MERCHANT_KEY' => $_ENV['PAYFAST_MERCHANT_KEY'] ?? $_SERVER['PAYFAST_MERCHANT_KEY'] ?? null,
     'PAYFAST_SANDBOX' => $_ENV['PAYFAST_SANDBOX'] ?? $_SERVER['PAYFAST_SANDBOX'] ?? null,
 
+    // Payment mode: 'payfast' (real) or 'mock' (demo — no outbound calls)
+    'PAYMENT_MODE' => $_ENV['PAYMENT_MODE'] ?? $_SERVER['PAYMENT_MODE'] ?? null,
+
+    // Mail mode: 'smtp' (real) or 'mock' (logs only, always "succeeds")
+    'MAIL_MODE' => $_ENV['MAIL_MODE'] ?? $_SERVER['MAIL_MODE'] ?? null,
+
     // URL
     'BASE_URL' => $_ENV['BASE_URL'] ?? $_SERVER['BASE_URL'] ?? null,
 
@@ -74,6 +80,15 @@ if (!isset($env['PAYFAST_SANDBOX']) || $env['PAYFAST_SANDBOX'] === '') {
     $env['PAYFAST_SANDBOX'] = 'true';
 }
 
+// Safe default: mock unless explicitly opted into real PayFast.
+if (!isset($env['PAYMENT_MODE']) || $env['PAYMENT_MODE'] === '') {
+    $env['PAYMENT_MODE'] = 'mock';
+}
+
+if (!isset($env['MAIL_MODE']) || $env['MAIL_MODE'] === '') {
+    $env['MAIL_MODE'] = 'smtp';
+}
+
 // ============================================================
 // BASE URL FUNCTION
 // ============================================================
@@ -122,6 +137,10 @@ if (PAYFAST_SANDBOX) {
     define('PAYFAST_PROCESS_URL', 'https://www.payfast.co.za/eng/process');
     define('PAYFAST_VALIDATE_URL', 'https://www.payfast.co.za/eng/query/validate');
 }
+
+// Payment mode + mail mode
+define('PAYMENT_MODE', $env['PAYMENT_MODE']);
+define('MAIL_MODE', $env['MAIL_MODE']);
 
 // SMTP Email
 define('SMTP_HOST', $env['SMTP_HOST'] ?? 'smtp.gmail.com');

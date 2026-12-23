@@ -3,6 +3,9 @@
  * ConsuTrade - PayFast ITN Handler
  * PayFast calls this file after someone pays.
  * Server-to-server notification - no session, no output.
+ *
+ * In mock mode this endpoint is not called, but we keep it active
+ * so existing PayFast integrations still work if PAYMENT_MODE=payfast.
  */
 
 while (ob_get_level()) {

@@ -7,6 +7,13 @@
 require_once __DIR__ . '/init.php';
 include __DIR__ . '/includes/session-vars.php';
 
+// Mock payment mode never reaches the PayFast form — place-order.php
+// already redirected to get-payment-status.php. Guard in case of direct access.
+if (PAYMENT_MODE === 'mock') {
+    header('Location: ' . $baseUrl . 'cart.php');
+    exit;
+}
+
 $breadcrumbItems = [
     ['url' => 'cart.php', 'label' => 'Shopping Cart'],
     ['label' => 'Checkout']
