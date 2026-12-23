@@ -907,28 +907,28 @@ function addToCart(productId, productName, price) {
     }
 
     $.ajax({
-        url: baseUrl + 'php/endpoints/cart/add.php',
+        url: baseUrl + 'php/endpoints/cart/add-to-cart.php',
         type: 'POST',
-        data: {
+        contentType: 'application/json',
+        data: JSON.stringify({
             product_id: productId,
             quantity: 1
-        },
+        }),
         dataType: 'json',
         success: function(data) {
             if (data.success) {
-                showSuccessToast(productName + ' added to cart');
-                // Update cart count
+                showSuccessToast((productName || 'Item') + ' added to cart');
                 if (data.cart_count !== undefined) {
                     $('.cart-badge').text(data.cart_count);
                 } else {
-                    // Reload page to update cart count
                     location.reload();
                 }
             } else {
                 showErrorToast(data.message || 'Failed to add to cart');
             }
         },
-        error: function() {
+        error: function(xhr) {
+            console.error('[addToCart] HTTP', xhr.status, xhr.responseText);
             showErrorToast('Something went wrong. Please try again.');
         }
     });
@@ -945,7 +945,7 @@ function buyNow(productId, productName, price) {
 
     // Add to cart first, then redirect to cart page
     $.ajax({
-        url: baseUrl + 'php/endpoints/cart/add.php',
+        url: baseUrl + 'php/endpoints/cart/add-to-cart.php',
         type: 'POST',
         data: {
             product_id: productId,

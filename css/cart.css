@@ -1,0 +1,250 @@
+/* ============================================================
+   Cart page
+   Idea: items on the left, a shop "till slip" on the right
+   ============================================================ */
+
+/* 1. Page box: keeps content centred and readable */
+.cart-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+  width: 100%;
+}
+
+.cart-header h1 {
+  color: var(--dark-bg);
+  border-bottom: 3px solid var(--dark-bg);
+  padding-bottom: 12px;
+}
+
+/* 2. Two columns: items take spare room, slip stays 320px */
+.cart-layout-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.cart-grid {
+  flex: 1;
+  min-width: 0; /* lets the table shrink instead of overflowing */
+}
+
+/* 3. Items table: simple ruled lines, no boxes */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart-table th {
+  text-align: left;
+  font-size: var(--font-sm);
+  color: var(--gray-medium);
+  padding: 8px;
+}
+
+.cart-table td {
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+
+/* the loading row must behave like a table row, not flex */
+.cart-table .skeleton-row {
+  display: table-row;
+}
+
+.cart-product-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-img-container img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.price-cell {
+  font-weight: var(--font-bold);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.seller-cart-info p {
+  margin: 0 0 4px;
+}
+
+/* show the words next to the badge icon, so buyers know what it means */
+.cart-container .verified-badge-cart span,
+.cart-container .unverified-badge-cart span {
+  display: inline;
+}
+
+/* 4. The till slip */
+.order-summary {
+  position: sticky;
+  top: 90px; /* clears the fixed header */
+  width: 320px;
+  flex-shrink: 0;
+  background: var(--gray-bg);
+  padding: 24px;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* torn paper edge: a repeating row of small triangles */
+.order-summary::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 8px;
+  background: conic-gradient(from -45deg at 50% 100%, var(--gray-bg) 90deg, transparent 0) 0 0 /
+    16px 8px repeat-x;
+}
+
+.order-summary h2 {
+  margin-top: 0;
+  font-size: var(--font-xl);
+}
+
+.summary-row,
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.summary-row {
+  border-bottom: 1px dashed var(--gray-light);
+}
+
+.summary-total {
+  font-size: var(--font-xl);
+  font-weight: var(--font-bold);
+  border-bottom: 3px double var(--dark-bg);
+  margin-bottom: 20px;
+}
+
+/* 5. Buttons: one loud (checkout), one quiet (keep shopping) */
+.checkout-btn,
+.continue-shopping {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+.checkout-btn {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+}
+
+.checkout-btn:hover {
+  background: var(--primary-dark);
+}
+
+.checkout-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.continue-shopping {
+  background: transparent;
+  color: var(--dark-bg);
+  border: 1px solid var(--dark-bg);
+  margin-top: 10px;
+}
+
+.cart-container button:focus-visible {
+  outline: 3px solid var(--dark-bg);
+  outline-offset: 2px;
+}
+
+.summary-footer {
+  margin-top: 16px;
+  font-size: var(--font-xs);
+  color: var(--gray-dark);
+  text-align: center;
+}
+
+.summary-footer .payfast-badge img {
+  height: 20px;
+  vertical-align: middle;
+}
+
+.security-text {
+  margin-top: 8px;
+}
+
+/* 6. Phones: cards replace the table, slip drops underneath */
+#mobile-cart-items {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .cart-container {
+    padding: 0 16px 48px;
+  }
+
+  /* JavaScript sets display:flex, so we only need to change the direction */
+  .cart-layout-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table-wrapper {
+    display: none;
+  }
+
+  #mobile-cart-items {
+    display: block;
+  }
+
+  .cart-card {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .cart-card-header {
+    display: flex;
+    gap: 12px;
+  }
+
+  .cart-card-header h4,
+  .cart-card-header p {
+    margin: 0 0 4px;
+  }
+
+  .cart-card-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .cart-card-body {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .order-summary {
+    position: relative;
+    top: 0;
+    width: 100%;
+  }
+}

@@ -176,7 +176,7 @@ $(function() {
                 '</div>' +
                 '<div class="sp-quick-stat">' +
                     '<div class="sp-quick-stat-icon">' +
-                        '<img src="' + baseUrl + 'images/icons/calendar-svgrepo-com.svg" alt="Member since" width="22" height="22">' +
+                        '<img src="' + baseUrl + 'images/icons/calender-svgrepo-com.svg" alt="Member since" width="22" height="22">' +
                     '</div>' +
                     '<div class="sp-quick-stat-content">' +
                         '<span class="number">' + (memberSince || '—') + '</span>' +
